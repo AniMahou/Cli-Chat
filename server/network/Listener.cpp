@@ -18,5 +18,7 @@ Listener::Listener(int port) : port(port) {
 }
 
 int Listener::acceptClient() {
-    return accept(serverFd, nullptr, nullptr);
+    int fd = accept(serverFd, nullptr, nullptr);
+    std::cout << "[DEBUG] System Accept returned FD: " << fd << std::endl; 
+    return fd;
 }

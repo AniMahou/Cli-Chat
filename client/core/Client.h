@@ -14,6 +14,8 @@ public:
     void stop();
 
     Socket& getSocket();
+    void setUsername(const std::string& user);
+    std::string getUsername() const;
 
 private:
     std::string host;
@@ -22,6 +24,7 @@ private:
 
     Socket socket;
     MessageHandler messageHandler;
+    std::string username;
 };
 
 #endif

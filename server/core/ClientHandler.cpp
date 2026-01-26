@@ -14,14 +14,15 @@ void ClientHandler::handle() {
         if (data.empty()) break;
 
         Packet packet = Serializer::deserialize(data);
+        Logger::info("Packet received: type=" + std::to_string((int)packet.type));
 
         switch (packet.type) {
 
             case PacketType::LOGIN:
-            username = packet.sender;
-            router->registerClient(username, clientSocket);
-            Logger::info(username + " logged in");
-            break;
+                username = packet.sender;
+                router->registerClient(username, clientSocket);
+                Logger::info("DEBUG: User '" + username + "' registered with FD " + std::to_string(clientSocket));
+                break;
         
 
         case PacketType::DIRECT_MESSAGE:

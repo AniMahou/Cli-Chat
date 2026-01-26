@@ -30,6 +30,7 @@ void CommandParser::handleLogin(const std::string& input) {
     p.payload.assign(pass.begin(), pass.end());
     p.payload_length = p.payload.size();
 
+    client.setUsername(user);
     client.getSocket().sendBytes(Serializer::serialize(p));
     std::cout << "[INFO] Login request sent\n";
 }
@@ -53,14 +54,16 @@ void CommandParser::handleDM(const std::string& input) {
     std::istringstream iss(input);
     std::string cmd, to, msg;
     iss >> cmd >> to;
-    std::getline(iss, msg);
+    std::getline(iss >> std::ws, msg);
 
+    if(msg.empty()) return;
+    
     Packet p;
     p.type = PacketType::DIRECT_MESSAGE;
+    p.sender = client.getUsername();
     p.recipient = to;
     p.payload.assign(msg.begin(), msg.end());
     p.payload_length = p.payload.size();
-    p.sender = "tabib"; // TEMPORARY
     client.getSocket().sendBytes(Serializer::serialize(p));
     std::cout << "[INFO] DM request sent\n";
 }

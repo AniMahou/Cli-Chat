@@ -46,3 +46,12 @@ void Client::stop() {
 Socket& Client::getSocket() {
     return socket;
 }
+
+void Client::setUsername(const std::string& user) {
+    username = user;
+}
+
+std::string Client::getUsername() const {
+    return username;
+}
+
