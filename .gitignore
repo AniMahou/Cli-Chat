@@ -33,9 +33,7 @@ server/storage/transfers/*
 .DS_Store
 Thumbs.db
 
-# Core dumps
-core
-core.*
+
 
 # Temporary files
 *.tmp
