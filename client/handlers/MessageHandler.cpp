@@ -95,6 +95,24 @@ void MessageHandler::handleFileComplete(const Packet& packet) {
 
 void MessageHandler::handleResponse(const Packet& packet, const std::string& context) {
     std::string payload = packet.getPayloadAsString();
+    
+    // Special handling for online users - no status code format
+    if (packet.getType() == PacketType::ONLINE_USERS_RESPONSE) {
+        std::cout << "\n";
+        if (!payload.empty()) {
+            auto users = Serializer::split(payload, ',');
+            Display::showInfo("Online users (" + std::to_string(users.size()) + "):");
+            for (const auto& user : users) {
+                std::cout << "  - " << Display::COLOR_GREEN << user << Display::COLOR_RESET << std::endl;
+            }
+        } else {
+            Display::showInfo("No users currently online");
+        }
+        Display::showPrompt("");
+        return;
+    }
+    
+    // Standard response format: statusCode|message
     auto parts = Serializer::split(payload, '|');
     
     if (parts.empty()) {
@@ -109,19 +127,6 @@ void MessageHandler::handleResponse(const Packet& packet, const std::string& con
     if (statusCode == static_cast<uint32_t>(StatusCode::SUCCESS)) {
         if (!message.empty()) {
             Display::showSuccess(message);
-        }
-        
-        // Special handling for online users
-        if (packet.getType() == PacketType::ONLINE_USERS_RESPONSE) {
-            if (parts.size() > 1 && !parts[1].empty()) {
-                auto users = Serializer::split(parts[1], ',');
-                Display::showInfo("Online users (" + std::to_string(users.size()) + "):");
-                for (const auto& user : users) {
-                    std::cout << "  - " << Display::COLOR_GREEN << user << Display::COLOR_RESET << std::endl;
-                }
-            } else {
-                Display::showInfo("No users currently online");
-            }
         }
     } else {
         if (!message.empty()) {
