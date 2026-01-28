@@ -1,0 +1,42 @@
+# Build directories
+build/
+bin/
+obj/
+
+# Executables
+chat-server
+chat-client
+*.exe
+*.out
+
+# Object files
+*.o
+*.obj
+
+# Log files
+*.log
+server.log
+client.log
+
+# Data files
+server/storage/data/*
+server/storage/transfers/*
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Core dumps
+core
+core.*
+
+# Temporary files
+*.tmp
+*.temp
